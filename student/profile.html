@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Profile - Caritas University Digital Exam Clearance System" />
+    <title>Profile | Caritas University</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #fef2f2;
+            --primary-gradient: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            --secondary: #ffffff;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-normal);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 24px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand .logo-icon {
+            font-size: 28px;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .sidebar-brand h2 span {
+            color: var(--text-color);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+        }
+
+        .sidebar-nav .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            margin-bottom: 2px;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav a .badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-footer a:hover {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .header {
+            height: var(--header-height);
+            padding: 0 32px;
+            background: var(--secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-left .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .header-left h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-left h1 span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-right .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-full);
+            transition: background var(--transition-fast);
+        }
+
+        .header-right .notification-btn:hover {
+            background: var(--bg-color);
+        }
+
+        .header-right .notification-btn .dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+        }
+
+        .header-right .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 6px 12px 6px 6px;
+            border-radius: var(--radius-full);
+            transition: background var(--transition-fast);
+        }
+
+        .header-right .user-menu:hover {
+            background: var(--bg-color);
+        }
+
+        .header-right .user-menu .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .header-right .user-menu .user-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .profile-content {
+            padding: 28px 32px;
+        }
+
+        .profile-card {
+            background: var(--secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            padding: 32px 32px 24px;
+            background: var(--primary-gradient);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.2);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .profile-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .profile-title p {
+            opacity: 0.8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .profile-title .reg-number {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 14px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .profile-body {
+            padding: 28px 32px;
+        }
+
+        .profile-body .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 32px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-item .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item .value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .info-item .value.empty {
+            color: var(--text-muted);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        #toastContainer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .header-left .menu-toggle {
+                display: block;
+            }
+            .header {
+                padding: 0 16px;
+            }
+            .profile-content {
+                padding: 16px;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .profile-body {
+                padding: 20px;
+            }
+            .profile-actions {
+                flex-direction: column;
+            }
+            .profile-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .header-right .user-menu .user-name {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left h1 {
+                font-size: 16px;
+            }
+            .header-left h1 span {
+                display: none;
+            }
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+            .profile-title h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="logo-icon">🎓</span>
+            <h2>Caritas<span>Clearance</span></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main</div>
+            <a href="dashboard.html">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="profile.html" class="active">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="upload-documents.html">
+                <i class="fas fa-upload"></i> Upload Documents
+            </a>
+            <a href="clearance-status.html">
+                <i class="fas fa-check-circle"></i> Clearance Status
+            </a>
+            <a href="exam-pass.html">
+                <i class="fas fa-qrcode"></i> Exam Pass
+            </a>
+
+            <div class="nav-label">Account</div>
+            <a href="notifications.html">
+                <i class="fas fa-bell"></i> Notifications
+                <span class="badge" id="notifBadge">0</span>
+            </a>
+            <a href="history.html">
+                <i class="fas fa-history"></i> History
+            </a>
+            <a href="support.html">
+                <i class="fas fa-headset"></i> Support
+            </a>
+            <a href="settings.html">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Profile <span>View and manage your details</span></h1>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn" onclick="window.location.href='notifications.html'">
+                    <i class="fas fa-bell"></i>
+                    <span class="dot" id="notifDot" style="display:none;"></span>
+                </button>
+                <div class="user-menu" onclick="window.location.href='profile.html'">
+                    <div class="avatar" id="userAvatar">?</div>
+                    <span class="user-name" id="userName">Student</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="profile-content">
+
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">?</div>
+                    <div class="profile-title">
+                        <h2 id="profileName">Loading...</h2>
+                        <p id="profileEmail">Loading...</p>
+                        <span class="reg-number" id="profileRegNumber">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="profile-body">
+                    <div class="section-title">Personal Information</div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Full Name</span>
+                            <span class="value" id="infoFullName">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Registration Number</span>
+                            <span class="value" id="infoRegNumber">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Email Address</span>
+                            <span class="value" id="infoEmail">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Phone Number</span>
+                            <span class="value" id="infoPhone">Not provided</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Gender</span>
+                            <span class="value" id="infoGender">Not specified</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Level</span>
+                            <span class="value" id="infoLevel">Not set</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Faculty</span>
+                            <span class="value" id="infoFaculty">Not set</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Department</span>
+                            <span class="value" id="infoDepartment">Not set</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Academic Session</span>
+                            <span class="value" id="infoSession">Not set</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Profile Status</span>
+                            <span class="value" id="infoStatus">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <a href="edit-profile.html" class="btn btn-primary">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                        <a href="change-password.html" class="btn btn-secondary">
+                            <i class="fas fa-key"></i> Change Password
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script>
+        // ============================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================
+        const SUPABASE_URL = 'https://caxjlxugozitdmikfdne.supabase.co';
+        const SUPABASE_ANON_KEY =
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNheGpseHVnb3ppdGRtaWtmZG5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NzYwMjgsImV4cCI6MjA5OTI1MjAyOH0.Dp0rwkBN-4i2C7hAk_OMZNp9rJWi3FfqChHG9aEvB7I';
+
+        const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const menuToggle = document.getElementById('menuToggle');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // ============================================================
+        // TOAST SYSTEM
+        // ============================================================
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const colors = { success: '#22c55e', error: '#ef4444', warning: '#f59e0b', info: '#3b82f6' };
+
+            toast.style.cssText = `
+                padding: 16px 20px;
+                border-radius: 12px;
+                background: #fff;
+                color: #1e293b;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.info};
+                font-family: 'Inter', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                animation: slideInRight 0.4s ease;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            `;
+
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle' };
+
+            toast.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info}; font-size: 20px;"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#94a3b8;margin-left:auto;">×</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, duration);
+        }
+
+        if (!document.getElementById('toastStyles')) {
+            const s = document.createElement('style');
+            s.id = 'toastStyles';
+            s.textContent = `
+                @keyframes slideInRight { from { opacity:0; transform:translateX(100px); } to { opacity:1; transform:translateX(0); } }
+                @keyframes slideOutRight { from { opacity:1; transform:translateX(0); } to { opacity:0; transform:translateX(100px); } }
+            `;
+            document.head.appendChild(s);
+        }
+
+        // ============================================================
+        // SIDEBAR TOGGLE
+        // ============================================================
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // ============================================================
+        // LOGOUT
+        // ============================================================
+        logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const { error } = await _supabase.auth.signOut();
+            if (error) {
+                showToast('Error logging out: ' + error.message, 'error');
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // ============================================================
+        // CHECK AUTH SESSION
+        // ============================================================
+        async function checkAuth() {
+            const { data: { session }, error } = await _supabase.auth.getSession();
+
+            if (error || !session) {
+                window.location.href = 'login.html';
+                return null;
+            }
+
+            return session;
+        }
+
+        // ============================================================
+        // FETCH PROFILE (FIXED - Uses only existing columns)
+        // ============================================================
+        async function fetchProfile() {
+            try {
+                const session = await checkAuth();
+                if (!session) return null;
+
+                console.log('📝 Fetching profile for user:', session.user.id);
+
+                // Fetch only columns that exist in your table
+                // Adjust this list based on your actual table schema
+                const { data, error } = await _supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', session.user.id)
+                    .maybeSingle();
+
+                if (error) {
+                    console.error('Error fetching profile:', error);
+                    return null;
+                }
+
+                // If profile exists, return it
+                if (data) {
+                    console.log('✅ Profile found');
+                    return data;
+                }
+
+                // If no profile exists, try to create one
+                console.log('⚠️ No profile found, attempting to create one...');
+
+                // Get user metadata
+                const { data: userData } = await _supabase.auth.getUser();
+                const user = userData?.user;
+
+                // Create a simple profile with only basic fields
+                // Adjust this based on your actual table schema
+                const profileData = {
+                    id: session.user.id,
+                    registration_number: user?.user_metadata?.registration_number || 'TEMP/2025/0000',
+                    full_name: user?.user_metadata?.full_name || 'Student',
+                    email: user?.email || session.user.email,
+                    profile_completed: false,
+                    is_active: true
+                };
+
+                console.log('📝 Creating profile with data:', profileData);
+
+                const { data: newProfile, error: createError } = await _supabase
+                    .from('profiles')
+                    .insert([profileData])
+                    .select()
+                    .maybeSingle();
+
+                if (createError) {
+                    console.error('❌ Error creating profile:', createError);
+
+                    // If create fails, return a fallback object
+                    return {
+                        id: session.user.id,
+                        registration_number: profileData.registration_number,
+                        full_name: profileData.full_name,
+                        email: profileData.email,
+                        phone_number: '',
+                        gender: '',
+                        level: null,
+                        faculty_id: '',
+                        department_id: '',
+                        academic_session_id: '',
+                        profile_completed: false,
+                        is_active: true
+                    };
+                }
+
+                console.log('✅ Profile created successfully!');
+                return newProfile;
+
+            } catch (err) {
+                console.error('❌ Error in fetchProfile:', err);
+                return null;
+            }
+        }
+
+        // ============================================================
+        // UPDATE UI WITH PROFILE
+        // ============================================================
+        function updateUI(profile) {
+            if (!profile) {
+                document.getElementById('profileName').textContent = 'Student';
+                document.getElementById('profileEmail').textContent = 'No email';
+                document.getElementById('profileRegNumber').textContent = 'No registration number';
+                document.getElementById('profileAvatar').textContent = '?';
+                document.getElementById('userAvatar').textContent = '?';
+                document.getElementById('userName').textContent = 'Student';
+                return;
+            }
+
+            const name = profile.full_name || 'Student';
+            const email = profile.email || 'No email';
+            const regNumber = profile.registration_number || 'Not assigned';
+
+            // Header
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('profileEmail').textContent = email;
+            document.getElementById('profileRegNumber').textContent = regNumber;
+
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('profileAvatar').textContent = initials || '?';
+            document.getElementById('userAvatar').textContent = initials || '?';
+            document.getElementById('userName').textContent = name;
+
+            // Info Grid
+            document.getElementById('infoFullName').textContent = name;
+            document.getElementById('infoRegNumber').textContent = regNumber;
+            document.getElementById('infoEmail').textContent = email;
+
+            // These fields may or may not exist in your table
+            document.getElementById('infoPhone').textContent = profile.phone_number || 'Not provided';
+            document.getElementById('infoGender').textContent = profile.gender || 'Not specified';
+            document.getElementById('infoLevel').textContent = profile.level ? `${profile.level} Level` : 'Not set';
+
+            // Faculty, Department, Session - may be stored as text or IDs
+            document.getElementById('infoFaculty').textContent = profile.faculty_name || profile.faculty_id || 'Not set';
+            document.getElementById('infoDepartment').textContent = profile.department_name || profile.department_id || 'Not set';
+            document.getElementById('infoSession').textContent = profile.session_name || profile.academic_session_id || 'Not set';
+
+            // Profile status
+            const statusEl = document.getElementById('infoStatus');
+            if (profile.profile_completed) {
+                statusEl.textContent = '✅ Complete';
+                statusEl.style.color = '#059669';
+            } else {
+                statusEl.textContent = '⚠️ Incomplete - Please update your profile';
+                statusEl.style.color = '#d97706';
+            }
+        }
+
+        // ============================================================
+        // CHECK NOTIFICATIONS
+        // ============================================================
+        async function checkNotifications(userId) {
+            try {
+                const { count, error } = await _supabase
+                    .from('notifications')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('user_id', userId)
+                    .eq('is_read', false);
+
+                if (!error && count > 0) {
+                    document.getElementById('notifDot').style.display = 'block';
+                    document.getElementById('notifBadge').textContent = count;
+                } else {
+                    document.getElementById('notifDot').style.display = 'none';
+                    document.getElementById('notifBadge').textContent = '0';
+                }
+            } catch (err) {
+                console.error('Error checking notifications:', err);
+            }
+        }
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        async function init() {
+            console.log('📋 Loading profile page...');
+
+            try {
+                const session = await checkAuth();
+                if (!session) return;
+
+                const profile = await fetchProfile();
+                updateUI(profile);
+
+                await checkNotifications(session.user.id);
+
+                console.log('✅ Profile page loaded successfully!');
+
+            } catch (err) {
+                console.error('❌ Error initializing profile page:', err);
+                showToast('Error loading profile. Please refresh.', 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

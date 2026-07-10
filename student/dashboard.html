@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Dashboard - Caritas University Digital Exam Clearance System" />
+    <title>Dashboard | Caritas University</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           GLOBAL STYLES
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #fef2f2;
+            --primary-gradient: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            --secondary: #ffffff;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ============================================================
+           SIDEBAR
+           ============================================================ */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-normal);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 24px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand .logo-icon {
+            font-size: 28px;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .sidebar-brand h2 span {
+            color: var(--text-color);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+        }
+
+        .sidebar-nav .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            margin-bottom: 2px;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-nav a .badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-footer a:hover {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        /* ============================================================
+           MAIN CONTENT
+           ============================================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            height: var(--header-height);
+            padding: 0 32px;
+            background: var(--secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-left .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .header-left h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-left h1 span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-right .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-full);
+            transition: background var(--transition-fast);
+        }
+
+        .header-right .notification-btn:hover {
+            background: var(--bg-color);
+        }
+
+        .header-right .notification-btn .dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+        }
+
+        .header-right .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 6px 12px 6px 6px;
+            border-radius: var(--radius-full);
+            transition: background var(--transition-fast);
+        }
+
+        .header-right .user-menu:hover {
+            background: var(--bg-color);
+        }
+
+        .header-right .user-menu .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .header-right .user-menu .user-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           DASHBOARD CONTENT
+           ============================================================ */
+        .dashboard-content {
+            padding: 28px 32px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--secondary);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: all var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .stat-icon.green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+        .stat-card .stat-icon.blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+        .stat-card .stat-icon.yellow {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+        .stat-card .stat-icon.red {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+        .stat-card .stat-icon.purple {
+            background: rgba(139, 92, 246, 0.12);
+            color: #8b5cf6;
+        }
+
+        .stat-card .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .stat-card .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           CLEARANCE PROGRESS
+           ============================================================ */
+        .clearance-progress {
+            background: var(--secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+        }
+
+        .clearance-progress .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .clearance-progress .progress-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .clearance-progress .progress-header .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-badge.draft {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+        .status-badge.submitted {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .status-badge.approved {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .status-badge.under_review {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 8px;
+        }
+
+        .progress-bar-container .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           REQUIREMENTS LIST
+           ============================================================ */
+        .requirements-section {
+            background: var(--secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .requirements-section .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .requirements-section .section-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .requirements-section .section-header .btn-sm {
+            padding: 8px 20px;
+            font-size: 13px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary-sm {
+            background: var(--primary-gradient);
+            color: #fff;
+        }
+
+        .btn-primary-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-primary-sm:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .requirement-item:last-child {
+            border-bottom: none;
+        }
+
+        .requirement-item .req-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .requirement-item .req-info .req-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .requirement-item .req-info .req-details h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .requirement-item .req-info .req-details p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .requirement-item .req-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .req-status .status-tag {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-tag.uploaded {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .status-tag.approved {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .status-tag.returned {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .status-tag.rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .status-tag.deferred {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+        .status-tag.pending {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .req-status .req-action {
+            padding: 6px 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .req-action.upload {
+            background: var(--primary-gradient);
+            color: #fff;
+        }
+
+        .req-action.upload:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+        }
+
+        .req-action.view {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .req-action.view:hover {
+            background: #cbd5e1;
+        }
+
+        .req-action.reupload {
+            background: #f59e0b;
+            color: #fff;
+        }
+
+        .req-action.reupload:hover {
+            background: #d97706;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .header-left .menu-toggle {
+                display: block;
+            }
+
+            .header {
+                padding: 0 16px;
+            }
+
+            .dashboard-content {
+                padding: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .header-right .user-menu .user-name {
+                display: none;
+            }
+
+            .requirement-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .requirement-item .req-status {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .clearance-progress,
+            .requirements-section {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-left h1 {
+                font-size: 16px;
+            }
+
+            .header-left h1 span {
+                display: none;
+            }
+
+            .stat-card .stat-number {
+                font-size: 22px;
+            }
+        }
+
+        /* ============================================================
+           TOAST
+           ============================================================ */
+        #toastContainer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        /* ============================================================
+           OVERLAY
+           ============================================================ */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        /* ============================================================
+           LOADING SKELETON
+           ============================================================ */
+        .skeleton {
+            animation: pulse 1.5s ease-in-out infinite;
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes pulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 14px;
+            margin: 4px 0;
+            border-radius: 4px;
+        }
+
+        .skeleton-title {
+            height: 20px;
+            width: 60%;
+            border-radius: 4px;
+        }
+
+        .skeleton-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    SIDEBAR OVERLAY
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    SIDEBAR
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="logo-icon">🎓</span>
+            <h2>Caritas<span>Clearance</span></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-label">Main</div>
+            <a href="dashboard.html" class="active">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="profile.html">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="upload-documents.html">
+                <i class="fas fa-upload"></i> Upload Documents
+            </a>
+            <a href="clearance-status.html">
+                <i class="fas fa-check-circle"></i> Clearance Status
+            </a>
+            <a href="exam-pass.html">
+                <i class="fas fa-qrcode"></i> Exam Pass
+            </a>
+
+            <div class="nav-label">Account</div>
+            <a href="notifications.html">
+                <i class="fas fa-bell"></i> Notifications
+                <span class="badge" id="notifBadge">0</span>
+            </a>
+            <a href="history.html">
+                <i class="fas fa-history"></i> History
+            </a>
+            <a href="support.html">
+                <i class="fas fa-headset"></i> Support
+            </a>
+            <a href="settings.html">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Dashboard <span>Welcome back!</span></h1>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn" onclick="window.location.href='notifications.html'">
+                    <i class="fas fa-bell"></i>
+                    <span class="dot" id="notifDot" style="display:none;"></span>
+                </button>
+                <div class="user-menu" onclick="window.location.href='profile.html'">
+                    <div class="avatar" id="userAvatar">?</div>
+                    <span class="user-name" id="userName">Student</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-number" id="statApproved">0</div>
+                    <div class="stat-label">Approved Documents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number" id="statPending">0</div>
+                    <div class="stat-label">Pending Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow"><i class="fas fa-undo-alt"></i></div>
+                    <div class="stat-number" id="statReturned">0</div>
+                    <div class="stat-label">Returned for Correction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-number" id="statTotal">0</div>
+                    <div class="stat-label">Total Requirements</div>
+                </div>
+            </div>
+
+            <!-- Clearance Progress -->
+            <div class="clearance-progress">
+                <div class="progress-header">
+                    <h3>Clearance Progress</h3>
+                    <span class="status-badge draft" id="clearanceStatusBadge">Draft</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+                <div class="progress-label">
+                    <span id="progressText">0% Complete</span>
+                    <span id="progressCount">0 / 0 documents approved</span>
+                </div>
+            </div>
+
+            <!-- Requirements List -->
+            <div class="requirements-section">
+                <div class="section-header">
+                    <h3>Clearance Requirements</h3>
+                    <button class="btn-sm btn-primary-sm" id="submitBtn" disabled>
+                        <i class="fas fa-paper-plane"></i> Submit for Review
+                    </button>
+                </div>
+
+                <div id="requirementsList">
+                    <!-- Requirements will be loaded here -->
+                    <div style="text-align:center;padding:40px 0;color:var(--text-muted);">
+                        <i class="fas fa-spinner fa-spin" style="font-size:24px;margin-bottom:12px;display:block;"></i>
+                        Loading requirements...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================================
+    TOAST CONTAINER
+    ============================================================ -->
+    <div id="toastContainer"></div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script>
+        // ============================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================
+        const SUPABASE_URL = 'https://caxjlxugozitdmikfdne.supabase.co';
+        const SUPABASE_ANON_KEY =
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNheGpseHVnb3ppdGRtaWtmZG5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NzYwMjgsImV4cCI6MjA5OTI1MjAyOH0.Dp0rwkBN-4i2C7hAk_OMZNp9rJWi3FfqChHG9aEvB7I';
+
+        const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ============================================================
+        // FALLBACK REQUIREMENTS DATA
+        // ============================================================
+        const REQUIREMENTS = [
+            { id: 'req-1', title: 'School Fees Receipt', description: 'Upload your school fees payment receipt',
+                category: 'Payment', is_required: true },
+            { id: 'req-2', title: 'Inter-House Sports Levy', description: 'Upload proof of sports levy payment',
+                category: 'Payment', is_required: true },
+            { id: 'req-3', title: 'Library Clearance', description: 'Library clearance certificate',
+                category: 'Library', is_required: true },
+            { id: 'req-4', title: 'Medical Clearance', description: 'Health clearance from university clinic',
+                category: 'Medical', is_required: true },
+            { id: 'req-5', title: 'Departmental Clearance', description: 'Clearance from your department',
+                category: 'Departmental', is_required: true },
+            { id: 'req-6', title: 'Faculty Clearance', description: 'Clearance from your faculty', category: 'Faculty',
+                is_required: true }
+        ];
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const menuToggle = document.getElementById('menuToggle');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const requirementsList = document.getElementById('requirementsList');
+
+        let currentSession = null;
+        let currentProfile = null;
+
+        // ============================================================
+        // TOAST SYSTEM
+        // ============================================================
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const colors = { success: '#22c55e', error: '#ef4444', warning: '#f59e0b', info: '#3b82f6' };
+
+            toast.style.cssText = `
+                padding: 16px 20px;
+                border-radius: 12px;
+                background: #fff;
+                color: #1e293b;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.info};
+                font-family: 'Inter', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                animation: slideInRight 0.4s ease;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            `;
+
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle' };
+
+            toast.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info}; font-size: 20px;"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#94a3b8;margin-left:auto;">×</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, duration);
+        }
+
+        // Add toast styles
+        if (!document.getElementById('toastStyles')) {
+            const s = document.createElement('style');
+            s.id = 'toastStyles';
+            s.textContent = `
+                @keyframes slideInRight { from { opacity:0; transform:translateX(100px); } to { opacity:1; transform:translateX(0); } }
+                @keyframes slideOutRight { from { opacity:1; transform:translateX(0); } to { opacity:0; transform:translateX(100px); } }
+            `;
+            document.head.appendChild(s);
+        }
+
+        // ============================================================
+        // SIDEBAR TOGGLE
+        // ============================================================
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // ============================================================
+        // LOGOUT
+        // ============================================================
+        logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const { error } = await _supabase.auth.signOut();
+            if (error) {
+                showToast('Error logging out: ' + error.message, 'error');
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // ============================================================
+        // CHECK AUTH SESSION
+        // ============================================================
+        async function checkAuth() {
+            const { data: { session }, error } = await _supabase.auth.getSession();
+
+            if (error || !session) {
+                window.location.href = 'login.html';
+                return null;
+            }
+
+            currentSession = session;
+            return session;
+        }
+
+        // ============================================================
+        // LOAD STUDENT PROFILE (FIXED)
+        // ============================================================
+        async function loadProfile() {
+            try {
+                const session = await checkAuth();
+                if (!session) return null;
+
+                console.log('📝 Loading profile for user:', session.user.id);
+
+                const { data, error } = await _supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', session.user.id)
+                    .maybeSingle(); // Use maybeSingle() instead of single()
+
+                if (error) {
+                    console.error('Error loading profile:', error);
+                    return null;
+                }
+
+                if (!data) {
+                    console.warn('⚠️ No profile found for user, creating one...');
+                    // Try to create profile
+                    const { data: newProfile, error: createError } = await _supabase
+                        .from('profiles')
+                        .insert([{
+                            id: session.user.id,
+                            registration_number: session.user.user_metadata?.registration_number || 'TEMP/2025/0000',
+                            full_name: session.user.user_metadata?.full_name || 'Student',
+                            email: session.user.email,
+                            profile_completed: false,
+                            is_active: true
+                        }])
+                        .select()
+                        .maybeSingle();
+
+                    if (createError) {
+                        console.error('Error creating profile:', createError);
+                        // Use fallback data from session
+                        currentProfile = {
+                            id: session.user.id,
+                            full_name: session.user.user_metadata?.full_name || 'Student',
+                            email: session.user.email,
+                            registration_number: session.user.user_metadata?.registration_number || 'TEMP/2025/0000'
+                        };
+                        updateUIWithProfile(currentProfile);
+                        return currentProfile;
+                    }
+
+                    currentProfile = newProfile;
+                    updateUIWithProfile(newProfile);
+                    return newProfile;
+                }
+
+                currentProfile = data;
+                updateUIWithProfile(data);
+                return data;
+
+            } catch (err) {
+                console.error('Error in loadProfile:', err);
+                // Use fallback from session
+                const session = await checkAuth();
+                if (session) {
+                    currentProfile = {
+                        id: session.user.id,
+                        full_name: session.user.user_metadata?.full_name || 'Student',
+                        email: session.user.email,
+                        registration_number: session.user.user_metadata?.registration_number || 'TEMP/2025/0000'
+                    };
+                    updateUIWithProfile(currentProfile);
+                }
+                return null;
+            }
+        }
+
+        function updateUIWithProfile(profile) {
+            if (!profile) return;
+            const name = profile.full_name || 'Student';
+            document.getElementById('userName').textContent = name;
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('userAvatar').textContent = initials || 'S';
+        }
+
+        // ============================================================
+        // LOAD CLEARANCE STATUS
+        // ============================================================
+        async function loadClearanceStatus(studentId) {
+            try {
+                let { data: clearance, error } = await _supabase
+                    .from('clearance_requests')
+                    .select('*')
+                    .eq('student_id', studentId)
+                    .maybeSingle();
+
+                if (error) {
+                    console.error('Error loading clearance:', error);
+                    return null;
+                }
+
+                if (!clearance) {
+                    console.log('Creating new clearance request...');
+                    const { data: newClearance, error: createError } = await _supabase
+                        .from('clearance_requests')
+                        .insert([{
+                            student_id: studentId,
+                            status: 'draft'
+                        }])
+                        .select()
+                        .maybeSingle();
+
+                    if (createError) {
+                        console.error('Error creating clearance:', createError);
+                        return null;
+                    }
+
+                    clearance = newClearance;
+                }
+
+                return clearance;
+            } catch (err) {
+                console.error('Error in loadClearanceStatus:', err);
+                return null;
+            }
+        }
+
+        // ============================================================
+        // LOAD STUDENT DOCUMENTS
+        // ============================================================
+        async function loadDocuments(studentId) {
+            try {
+                const { data, error } = await _supabase
+                    .from('student_documents')
+                    .select('*')
+                    .eq('student_id', studentId);
+
+                if (error) {
+                    console.error('Error loading documents:', error);
+                    return [];
+                }
+
+                return data || [];
+            } catch (err) {
+                console.error('Error in loadDocuments:', err);
+                return [];
+            }
+        }
+
+        // ============================================================
+        // RENDER REQUIREMENTS
+        // ============================================================
+        function renderRequirements(requirements, documents, clearance) {
+            const container = requirementsList;
+            container.innerHTML = '';
+
+            let approvedCount = 0;
+            let totalCount = requirements.length;
+
+            requirements.forEach((req, index) => {
+                const doc = documents.find(d => d.requirement_id === req.id);
+                let status = 'pending';
+                let docStatus = 'Not Uploaded';
+
+                if (doc) {
+                    status = doc.status;
+                    const statusMap = {
+                        'uploaded': 'Uploaded',
+                        'under_review': 'Under Review',
+                        'approved': 'Approved',
+                        'returned': 'Returned',
+                        'deferred': 'Deferred',
+                        'rejected': 'Rejected'
+                    };
+                    docStatus = statusMap[doc.status] || doc.status;
+                }
+
+                if (status === 'approved') {
+                    approvedCount++;
+                }
+
+                const isSubmitted = clearance && clearance.status !== 'draft';
+
+                const item = document.createElement('div');
+                item.className = 'requirement-item';
+
+                const statusColor = {
+                    'pending': 'pending',
+                    'uploaded': 'uploaded',
+                    'under_review': 'uploaded',
+                    'approved': 'approved',
+                    'returned': 'returned',
+                    'deferred': 'deferred',
+                    'rejected': 'rejected'
+                };
+
+                const iconMap = {
+                    'Payment': 'fa-money-bill-wave',
+                    'Library': 'fa-book',
+                    'Medical': 'fa-heartbeat',
+                    'Departmental': 'fa-building',
+                    'Faculty': 'fa-university',
+                    'Academic': 'fa-graduation-cap',
+                    'Identity': 'fa-id-card',
+                    'Other': 'fa-file'
+                };
+                const icon = iconMap[req.category] || 'fa-file';
+
+                const isUploaded = status !== 'pending';
+                const showUpload = !isSubmitted && (status === 'pending' || status === 'returned');
+                const showView = status === 'approved' && doc;
+
+                item.innerHTML = `
+                    <div class="req-info">
+                        <div class="req-icon"><i class="fas ${icon}"></i></div>
+                        <div class="req-details">
+                            <h4>${req.title} ${!req.is_required ? '(Optional)' : ''}</h4>
+                            <p>${req.description}</p>
+                        </div>
+                    </div>
+                    <div class="req-status">
+                        <span class="status-tag ${statusColor[status] || 'pending'}">${docStatus}</span>
+                        ${showUpload ? `
+                            <button class="req-action upload" onclick="uploadDocument('${req.id}')">
+                                <i class="fas fa-upload"></i> ${status === 'returned' ? 'Re-upload' : 'Upload'}
+                            </button>
+                        ` : ''}
+                        ${showView ? `
+                            <button class="req-action view" onclick="viewDocument('${doc.id}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        ` : ''}
+                        ${status === 'pending' && isSubmitted ? `
+                            <span style="font-size:12px;color:var(--text-muted);">Waiting for upload</span>
+                        ` : ''}
+                    </div>
+                `;
+
+                container.appendChild(item);
+            });
+
+            // Update stats
+            document.getElementById('statApproved').textContent = approvedCount;
+            const pendingCount = totalCount - approvedCount;
+            document.getElementById('statPending').textContent = pendingCount;
+            document.getElementById('statTotal').textContent = totalCount;
+            document.getElementById('statReturned').textContent = documents.filter(d => d.status === 'returned').length;
+
+            // Update progress
+            const progress = totalCount > 0 ? Math.round((approvedCount / totalCount) * 100) : 0;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '% Complete';
+            document.getElementById('progressCount').textContent = `${approvedCount} / ${totalCount} documents approved`;
+
+            // Update status badge
+            const statusBadge = document.getElementById('clearanceStatusBadge');
+            if (clearance) {
+                const statusMap = {
+                    'draft': { text: 'Draft', class: 'draft' },
+                    'submitted': { text: 'Submitted', class: 'submitted' },
+                    'under_review': { text: 'Under Review', class: 'under_review' },
+                    'approved': { text: 'Approved', class: 'approved' },
+                    'rejected': { text: 'Rejected', class: 'rejected' }
+                };
+                const s = statusMap[clearance.status] || statusMap.draft;
+                statusBadge.textContent = s.text;
+                statusBadge.className = `status-badge ${s.class}`;
+            }
+
+            // Enable/disable submit button
+            const allApproved = requirements.every(req => {
+                const doc = documents.find(d => d.requirement_id === req.id);
+                return doc && doc.status === 'approved';
+            });
+
+            const isSubmitted = clearance && clearance.status !== 'draft';
+
+            if (allApproved && !isSubmitted) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit for Review';
+            } else if (isSubmitted) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Already Submitted';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit for Review';
+            }
+        }
+
+        // ============================================================
+        // UPLOAD DOCUMENT FUNCTION
+        // ============================================================
+        window.uploadDocument = function(requirementId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.jpg,.jpeg,.png';
+            input.onchange = async function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                showToast('Uploading document...', 'info');
+
+                try {
+                    const session = await checkAuth();
+                    if (!session) return;
+
+                    const filePath = `${session.user.id}/${requirementId}/${Date.now()}_${file.name}`;
+                    const { error: uploadError } = await _supabase.storage
+                        .from('student-documents')
+                        .upload(filePath, file);
+
+                    if (uploadError) {
+                        showToast('Upload failed: ' + uploadError.message, 'error');
+                        return;
+                    }
+
+                    const { data: docData, error: docError } = await _supabase
+                        .from('student_documents')
+                        .insert([{
+                            student_id: session.user.id,
+                            requirement_id: requirementId,
+                            original_filename: file.name,
+                            storage_path: filePath,
+                            file_size: file.size,
+                            mime_type: file.type,
+                            status: 'uploaded'
+                        }])
+                        .select()
+                        .maybeSingle();
+
+                    if (docError) {
+                        showToast('Failed to save document record: ' + docError.message, 'error');
+                        return;
+                    }
+
+                    showToast('Document uploaded successfully!', 'success');
+                    location.reload();
+
+                } catch (err) {
+                    showToast('Error: ' + err.message, 'error');
+                }
+            };
+            input.click();
+        };
+
+        // ============================================================
+        // VIEW DOCUMENT FUNCTION
+        // ============================================================
+        window.viewDocument = function(docId) {
+            showToast('View document feature coming soon!', 'info');
+        };
+
+        // ============================================================
+        // SUBMIT FOR REVIEW
+        // ============================================================
+        submitBtn.addEventListener('click', async function() {
+            try {
+                const session = await checkAuth();
+                if (!session) return;
+
+                const { data: clearance, error } = await _supabase
+                    .from('clearance_requests')
+                    .select('id')
+                    .eq('student_id', session.user.id)
+                    .maybeSingle();
+
+                if (error || !clearance) {
+                    showToast('No clearance request found. Please refresh.', 'error');
+                    return;
+                }
+
+                const { data: documents, error: docError } = await _supabase
+                    .from('student_documents')
+                    .select('status')
+                    .eq('student_id', session.user.id);
+
+                if (docError) {
+                    showToast('Error checking documents: ' + docError.message, 'error');
+                    return;
+                }
+
+                const allApproved = documents.every(d => d.status === 'approved');
+
+                if (!allApproved) {
+                    showToast('Please ensure all documents are approved before submitting.', 'warning');
+                    return;
+                }
+
+                const { error: updateError } = await _supabase
+                    .from('clearance_requests')
+                    .update({
+                        status: 'submitted',
+                        submission_date: new Date().toISOString()
+                    })
+                    .eq('id', clearance.id);
+
+                if (updateError) {
+                    showToast('Error submitting: ' + updateError.message, 'error');
+                    return;
+                }
+
+                showToast('Clearance submitted for review!', 'success');
+                location.reload();
+
+            } catch (err) {
+                showToast('Error: ' + err.message, 'error');
+            }
+        });
+
+        // ============================================================
+        // CHECK NOTIFICATIONS
+        // ============================================================
+        async function checkNotifications(userId) {
+            try {
+                const { count, error } = await _supabase
+                    .from('notifications')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('user_id', userId)
+                    .eq('is_read', false);
+
+                if (!error && count > 0) {
+                    document.getElementById('notifDot').style.display = 'block';
+                    document.getElementById('notifBadge').textContent = count;
+                } else {
+                    document.getElementById('notifDot').style.display = 'none';
+                    document.getElementById('notifBadge').textContent = '0';
+                }
+            } catch (err) {
+                console.error('Error checking notifications:', err);
+            }
+        }
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        async function init() {
+            console.log('🎓 Loading dashboard...');
+
+            try {
+                const session = await checkAuth();
+                if (!session) return;
+
+                const profile = await loadProfile();
+                if (!profile) {
+                    console.warn('⚠️ Using fallback profile data');
+                }
+
+                const clearance = await loadClearanceStatus(session.user.id);
+                const documents = await loadDocuments(session.user.id);
+
+                renderRequirements(REQUIREMENTS, documents, clearance);
+
+                await checkNotifications(session.user.id);
+
+                console.log('✅ Dashboard loaded successfully!');
+
+                // Subscribe to real-time changes
+                _supabase
+                    .channel('dashboard-changes')
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'student_documents',
+                        filter: `student_id=eq.${session.user.id}`
+                    }, () => {
+                        console.log('📢 Document change detected, refreshing...');
+                        location.reload();
+                    })
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'clearance_requests',
+                        filter: `student_id=eq.${session.user.id}`
+                    }, () => {
+                        console.log('📢 Clearance change detected, refreshing...');
+                        location.reload();
+                    })
+                    .subscribe();
+
+            } catch (err) {
+                console.error('Error initializing dashboard:', err);
+                showToast('Error loading dashboard. Please refresh.', 'error');
+            }
+        }
+
+        // Start the app
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

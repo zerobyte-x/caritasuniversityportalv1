@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Registration - Caritas University Digital Exam Clearance System" />
+    <title>Student Registration | Caritas University</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           GLOBAL STYLES
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #fef2f2;
+            --primary-gradient: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            --secondary: #ffffff;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --max-width: 560px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fef2f2 0%, #f8fafc 100%);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .register-container {
+            max-width: var(--max-width);
+            width: 100%;
+            padding: 40px 32px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-lg);
+            animation: fadeUp 0.6s ease-out;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        .register-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .register-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .register-header .logo-icon {
+            font-size: 40px;
+            margin-bottom: 4px;
+        }
+
+        .register-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .register-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .form-group .required {
+            color: var(--primary);
+            margin-left: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 16px 11px 42px;
+            font-size: 14px;
+            font-family: var(--font-family);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.9);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+        }
+
+        .form-control.error {
+            border-color: #ef4444;
+        }
+
+        .form-control.success {
+            border-color: #22c55e;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        select.form-control option {
+            padding: 8px;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 3px;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        /* ============================================================
+           FILE UPLOAD
+           ============================================================ */
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            background: rgba(255, 255, 255, 0.5);
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--primary);
+            background: rgba(220, 38, 38, 0.04);
+        }
+
+        .file-upload-wrapper.dragover {
+            border-color: var(--primary);
+            background: rgba(220, 38, 38, 0.08);
+        }
+
+        .file-upload-wrapper .upload-icon {
+            font-size: 32px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .file-upload-wrapper p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .file-upload-wrapper .file-types {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper .file-preview {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .file-upload-wrapper .file-preview img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-upload-wrapper .file-preview .file-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .file-upload-wrapper .file-preview .file-remove {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .file-upload-wrapper .file-preview .file-remove:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .file-upload-wrapper.has-file {
+            border-color: #22c55e;
+            border-style: solid;
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .file-upload-wrapper.has-file .upload-icon,
+        .file-upload-wrapper.has-file p,
+        .file-upload-wrapper.has-file .file-types {
+            display: none;
+        }
+
+        .file-upload-wrapper.has-file .file-preview {
+            display: flex;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 32px;
+            font-family: var(--font-family);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(220, 38, 38, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .divider span {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .register-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register-footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .register-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            transition: color var(--transition-fast);
+        }
+
+        .register-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .register-footer .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        .register-footer .back-home:hover {
+            color: var(--primary);
+        }
+
+        #toastContainer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .password-strength {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .password-strength .bar {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border-color);
+            transition: background 0.3s ease;
+        }
+
+        .password-strength .bar.active.weak {
+            background: #ef4444;
+        }
+        .password-strength .bar.active.medium {
+            background: #f59e0b;
+        }
+        .password-strength .bar.active.strong {
+            background: #22c55e;
+        }
+
+        .password-strength-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .register-container {
+                padding: 24px 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .register-header h1 {
+                font-size: 20px;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .register-container {
+                padding: 16px 12px;
+            }
+            .register-header .logo-icon {
+                font-size: 32px;
+            }
+            .form-control {
+                font-size: 13px;
+                padding: 10px 12px 10px 36px;
+            }
+            .file-upload-wrapper {
+                padding: 16px;
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+        <div class="register-header">
+            <div class="logo-icon">🎓</div>
+            <h1>Student Registration</h1>
+            <p>Create your account to get started with exam clearance</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+            <!-- Passport Upload -->
+            <div class="form-group">
+                <label>Passport Photograph <span class="required">*</span></label>
+                <div class="file-upload-wrapper" id="passportWrapper">
+                    <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                    <p>Click or drag to upload passport</p>
+                    <span class="file-types">JPG, PNG, JPEG • Max 2MB</span>
+                    <input type="file" id="passportInput" accept="image/*" />
+                    <div class="file-preview">
+                        <img id="passportPreview" src="#" alt="Passport preview" />
+                        <div class="file-name" id="passportName">passport.jpg</div>
+                        <button type="button" class="file-remove" id="passportRemove">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                </div>
+                <div class="form-error" id="passportError">Please upload a passport photograph</div>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="fullName" class="form-control" placeholder="e.g., Test Student" required />
+                </div>
+                <div class="form-error" id="fullNameError">Please enter your full name</div>
+            </div>
+
+            <!-- Registration Number -->
+            <div class="form-group">
+                <label for="regNumber">Registration Number <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-id-card input-icon"></i>
+                    <input type="text" id="regNumber" class="form-control" placeholder="e.g., CS/2025/0000" required />
+                </div>
+                <div class="form-hint">Format: DEPT/YEAR/SEQUENTIAL (e.g., CS/2025/0000)</div>
+                <div class="form-error" id="regNumberError">Please enter a valid registration number</div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" class="form-control" placeholder="e.g., test@caritas.edu.ng" required />
+                </div>
+                <div class="form-error" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone input-icon"></i>
+                    <input type="tel" id="phone" class="form-control" placeholder="e.g., 08012345678" required />
+                </div>
+                <div class="form-error" id="phoneError">Please enter a valid phone number</div>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label for="gender">Gender <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-venus-mars input-icon"></i>
+                    <select id="gender" class="form-control" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-error" id="genderError">Please select your gender</div>
+            </div>
+
+            <!-- Faculty & Department -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="faculty">Faculty <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-university input-icon"></i>
+                        <select id="faculty" class="form-control" required>
+                            <option value="">Select Faculty</option>
+                        </select>
+                    </div>
+                    <div class="form-error" id="facultyError">Please select your faculty</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-building input-icon"></i>
+                        <select id="department" class="form-control" required>
+                            <option value="">Select Faculty First</option>
+                        </select>
+                    </div>
+                    <div class="form-error" id="departmentError">Please select your department</div>
+                </div>
+            </div>
+
+            <!-- Level & Academic Session -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="level">Level <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-layer-group input-icon"></i>
+                        <select id="level" class="form-control" required>
+                            <option value="">Select Level</option>
+                            <option value="100">100 Level</option>
+                            <option value="200">200 Level</option>
+                            <option value="300">300 Level</option>
+                            <option value="400">400 Level</option>
+                            <option value="500">500 Level</option>
+                        </select>
+                    </div>
+                    <div class="form-error" id="levelError">Please select your level</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="academicSession">Academic Session <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar-alt input-icon"></i>
+                        <select id="academicSession" class="form-control" required>
+                            <option value="">Select Session</option>
+                        </select>
+                    </div>
+                    <div class="form-error" id="academicSessionError">Please select your academic session</div>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" class="form-control" placeholder="Min 8 characters" required />
+                </div>
+                <div class="password-strength" id="passwordStrength">
+                    <span class="bar" id="bar1"></span>
+                    <span class="bar" id="bar2"></span>
+                    <span class="bar" id="bar3"></span>
+                    <span class="bar" id="bar4"></span>
+                </div>
+                <div class="password-strength-text" id="strengthText">Password must be at least 8 characters</div>
+                <div class="form-error" id="passwordError">Please enter a password (min 8 characters)</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="registerBtn">
+                <span class="btn-text"><i class="fas fa-user-plus"></i> Create Account</span>
+                <span class="spinner"></span>
+            </button>
+        </form>
+
+        <div class="divider"><span>Already have an account?</span></div>
+
+        <div class="register-footer">
+            <p><a href="login.html">Sign in here</a> to continue</p>
+            <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script>
+        // ============================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================
+        const SUPABASE_URL = 'https://caxjlxugozitdmikfdne.supabase.co';
+        const SUPABASE_ANON_KEY =
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNheGpseHVnb3ppdGRtaWtmZG5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NzYwMjgsImV4cCI6MjA5OTI1MjAyOH0.Dp0rwkBN-4i2C7hAk_OMZNp9rJWi3FfqChHG9aEvB7I';
+
+        // Create Supabase client
+        const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        console.log('🚀 Supabase initialized');
+
+        // ============================================================
+        // FALLBACK DATA
+        // ============================================================
+        const FACULTIES = [
+            { id: 'fac-eng', faculty_name: 'Faculty of Engineering', faculty_code: 'ENG' },
+            { id: 'fac-edu', faculty_name: 'Faculty of Education', faculty_code: 'EDU' },
+            { id: 'fac-med', faculty_name: 'Faculty of Medical and Allied Sciences', faculty_code: 'MED' },
+            { id: 'fac-nat', faculty_name: 'Faculty of Natural Sciences', faculty_code: 'NAT' },
+            { id: 'fac-env', faculty_name: 'Faculty of Environmental Sciences', faculty_code: 'ENV' },
+            { id: 'fac-mss', faculty_name: 'Faculty of Management and Social Sciences', faculty_code: 'MSS' }
+        ];
+
+        const DEPARTMENTS = {
+            'fac-eng': [
+                { id: 'dep-eng-1', department_name: 'Chemical Engineering', department_code: 'CHE' },
+                { id: 'dep-eng-2', department_name: 'Computer Engineering', department_code: 'CE' },
+                { id: 'dep-eng-3', department_name: 'Electrical Electronics Engineering', department_code: 'EE' },
+                { id: 'dep-eng-4', department_name: 'Mechatronics Engineering', department_code: 'MTE' },
+                { id: 'dep-eng-5', department_name: 'Mechanical Engineering', department_code: 'ME' }
+            ],
+            'fac-edu': [
+                { id: 'dep-edu-1', department_name: 'Education Management', department_code: 'EDM' },
+                { id: 'dep-edu-2', department_name: 'Guidance and Counseling', department_code: 'G&C' },
+                { id: 'dep-edu-3', department_name: 'Computer Education', department_code: 'CED' },
+                { id: 'dep-edu-4', department_name: 'Education Biology', department_code: 'EDB' },
+                { id: 'dep-edu-5', department_name: 'Professional Diploma in Education', department_code: 'PDE' }
+            ],
+            'fac-med': [
+                { id: 'dep-med-1', department_name: 'Medical Laboratory Science', department_code: 'MLS' },
+                { id: 'dep-med-2', department_name: 'Nursing Science', department_code: 'NS' },
+                { id: 'dep-med-3', department_name: 'Radiography', department_code: 'RAD' },
+                { id: 'dep-med-4', department_name: 'Public Health', department_code: 'PH' }
+            ],
+            'fac-nat': [
+                { id: 'dep-nat-1', department_name: 'Biochemistry', department_code: 'BC' },
+                { id: 'dep-nat-2', department_name: 'Computer Science', department_code: 'CS' },
+                { id: 'dep-nat-3', department_name: 'Industrial Chemistry', department_code: 'IC' },
+                { id: 'dep-nat-4', department_name: 'Microbiology', department_code: 'MB' },
+                { id: 'dep-nat-5', department_name: 'Cyber Security', department_code: 'CBS' }
+            ],
+            'fac-env': [
+                { id: 'dep-env-1', department_name: 'Architecture', department_code: 'ARC' },
+                { id: 'dep-env-2', department_name: 'Estate Management', department_code: 'EM' },
+                { id: 'dep-env-3', department_name: 'Urban and Regional Planning', department_code: 'URP' }
+            ],
+            'fac-mss': [
+                { id: 'dep-mss-1', department_name: 'Accounting', department_code: 'ACC' },
+                { id: 'dep-mss-2', department_name: 'Banking and Finance', department_code: 'BF' },
+                { id: 'dep-mss-3', department_name: 'Business Administration', department_code: 'BA' },
+                { id: 'dep-mss-4', department_name: 'Economics', department_code: 'EC' },
+                { id: 'dep-mss-5', department_name: 'English Language & Literary Studies', department_code: 'ELL' },
+                { id: 'dep-mss-6', department_name: 'Employment Relations & Human Resource Management',
+                    department_code: 'ERHRM' },
+                { id: 'dep-mss-7', department_name: 'Film Production', department_code: 'FP' },
+                { id: 'dep-mss-8', department_name: 'Mass Communication', department_code: 'MC' },
+                { id: 'dep-mss-9', department_name: 'Marketing', department_code: 'MKT' },
+                { id: 'dep-mss-10', department_name: 'Political Science & International Relations',
+                    department_code: 'PSIR' },
+                { id: 'dep-mss-11', department_name: 'Public Administration', department_code: 'PA' },
+                { id: 'dep-mss-12', department_name: 'Sociology', department_code: 'SOC' },
+                { id: 'dep-mss-13', department_name: 'Psychology', department_code: 'PSY' }
+            ]
+        };
+
+        const SESSIONS = [
+            { id: 'ses-1', session_name: '2025/2026' },
+            { id: 'ses-2', session_name: '2026/2027' },
+            { id: 'ses-3', session_name: '2027/2028' }
+        ];
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const form = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+
+        const passportInput = document.getElementById('passportInput');
+        const passportWrapper = document.getElementById('passportWrapper');
+        const passportPreview = document.getElementById('passportPreview');
+        const passportName = document.getElementById('passportName');
+        const passportRemove = document.getElementById('passportRemove');
+
+        const fullName = document.getElementById('fullName');
+        const regNumber = document.getElementById('regNumber');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const gender = document.getElementById('gender');
+        const faculty = document.getElementById('faculty');
+        const department = document.getElementById('department');
+        const level = document.getElementById('level');
+        const academicSession = document.getElementById('academicSession');
+        const password = document.getElementById('password');
+
+        const errors = {
+            passport: document.getElementById('passportError'),
+            fullName: document.getElementById('fullNameError'),
+            regNumber: document.getElementById('regNumberError'),
+            email: document.getElementById('emailError'),
+            phone: document.getElementById('phoneError'),
+            gender: document.getElementById('genderError'),
+            faculty: document.getElementById('facultyError'),
+            department: document.getElementById('departmentError'),
+            level: document.getElementById('levelError'),
+            academicSession: document.getElementById('academicSessionError'),
+            password: document.getElementById('passwordError'),
+        };
+
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        const bar4 = document.getElementById('bar4');
+        const strengthText = document.getElementById('strengthText');
+
+        let passportFile = null;
+        let isSubmitting = false;
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const colors = { success: '#22c55e', error: '#ef4444', warning: '#f59e0b', info: '#3b82f6' };
+
+            toast.style.cssText = `
+                padding: 16px 20px;
+                border-radius: 12px;
+                background: #fff;
+                color: #1e293b;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.info};
+                font-family: 'Inter', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                animation: slideInRight 0.4s ease;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            `;
+
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle' };
+
+            toast.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info}; font-size: 20px;"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#94a3b8;margin-left:auto;">×</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, duration);
+        }
+
+        // Add toast styles
+        if (!document.getElementById('toastStyles')) {
+            const s = document.createElement('style');
+            s.id = 'toastStyles';
+            s.textContent = `
+                @keyframes slideInRight { from { opacity:0; transform:translateX(100px); } to { opacity:1; transform:translateX(0); } }
+                @keyframes slideOutRight { from { opacity:1; transform:translateX(0); } to { opacity:0; transform:translateX(100px); } }
+            `;
+            document.head.appendChild(s);
+        }
+
+        // ============================================================
+        // LOAD DATA
+        // ============================================================
+        function loadFaculties() {
+            faculty.innerHTML = '<option value="">Select Faculty</option>';
+            FACULTIES.forEach(f => {
+                faculty.innerHTML +=
+                    `<option value="${f.id}">${f.faculty_name} (${f.faculty_code})</option>`;
+            });
+        }
+
+        function loadDepartments(facultyId) {
+            const depts = DEPARTMENTS[facultyId] || [];
+            department.innerHTML = '<option value="">Select Department</option>';
+            if (depts.length > 0) {
+                depts.forEach(d => {
+                    department.innerHTML +=
+                        `<option value="${d.id}">${d.department_name} (${d.department_code})</option>`;
+                });
+            } else {
+                department.innerHTML = '<option value="">No departments available</option>';
+            }
+        }
+
+        function loadSessions() {
+            academicSession.innerHTML = '<option value="">Select Session</option>';
+            SESSIONS.forEach(s => {
+                academicSession.innerHTML += `<option value="${s.id}">${s.session_name}</option>`;
+            });
+        }
+
+        faculty.addEventListener('change', function() {
+            if (this.value) {
+                loadDepartments(this.value);
+            } else {
+                department.innerHTML = '<option value="">Select Faculty First</option>';
+            }
+        });
+
+        // ============================================================
+        // PASSPORT UPLOAD
+        // ============================================================
+        passportInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) handlePassportFile(file);
+        });
+
+        passportWrapper.addEventListener('dragover', (e) => { e.preventDefault();
+            passportWrapper.classList.add('dragover'); });
+        passportWrapper.addEventListener('dragleave', () => { passportWrapper.classList.remove('dragover'); });
+        passportWrapper.addEventListener('drop', (e) => {
+            e.preventDefault();
+            passportWrapper.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) handlePassportFile(file);
+        });
+
+        passportWrapper.addEventListener('click', function(e) {
+            if (e.target.closest('.file-remove')) return;
+            passportInput.click();
+        });
+
+        function handlePassportFile(file) {
+            const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+            if (!validTypes.includes(file.type)) {
+                showToast('Please upload a JPG or PNG image', 'error');
+                passportInput.value = '';
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Image size must be less than 2MB', 'error');
+                passportInput.value = '';
+                return;
+            }
+
+            passportFile = file;
+            passportWrapper.classList.add('has-file');
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                passportPreview.src = e.target.result;
+                passportName.textContent = file.name;
+            };
+            reader.readAsDataURL(file);
+            errors.passport.classList.remove('visible');
+        }
+
+        passportRemove.addEventListener('click', function(e) {
+            e.stopPropagation();
+            passportFile = null;
+            passportWrapper.classList.remove('has-file');
+            passportInput.value = '';
+            passportPreview.src = '#';
+            passportName.textContent = '';
+        });
+
+        // ============================================================
+        // PASSWORD STRENGTH
+        // ============================================================
+        password.addEventListener('input', function() {
+            const val = this.value;
+            const bars = [bar1, bar2, bar3, bar4];
+            const strength = getPasswordStrength(val);
+
+            bars.forEach((bar, index) => {
+                bar.className = 'bar';
+                if (index < strength.score) {
+                    bar.classList.add('active', strength.label);
+                }
+            });
+
+            strengthText.textContent = strength.message;
+            strengthText.style.color = strength.color;
+        });
+
+        function getPasswordStrength(password) {
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+            if (/\d/.test(password) && /[^a-zA-Z0-9]/.test(password)) score++;
+
+            const levels = [
+                { score: 0, label: 'weak', message: 'Password is too weak', color: '#ef4444' },
+                { score: 1, label: 'weak', message: 'Password is weak', color: '#ef4444' },
+                { score: 2, label: 'medium', message: 'Password is medium', color: '#f59e0b' },
+                { score: 3, label: 'strong', message: 'Password is strong', color: '#22c55e' },
+                { score: 4, label: 'strong', message: 'Password is very strong!', color: '#22c55e' },
+            ];
+            return levels[Math.min(score, 4)];
+        }
+
+        // ============================================================
+        // VALIDATION
+        // ============================================================
+        function validateField(input, errorElement, message, validator = null) {
+            const value = input.value.trim();
+            if (!value) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('visible');
+                return false;
+            }
+            if (validator && !validator(value)) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('visible');
+                return false;
+            }
+            input.classList.remove('error');
+            errorElement.classList.remove('visible');
+            return true;
+        }
+
+        function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+        function validatePhone(phone) { return /^[0-9]{10,14}$/.test(phone.replace(/[^0-9]/g, '')); }
+
+        function validateRegNumber(reg) { return /^[A-Z]{2,3}\/[0-9]{4}\/[0-9]{1,4}$/.test(reg); }
+
+        // ============================================================
+        // FORM SUBMISSION (FIXED - no duplicate email issue)
+        // ============================================================
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Prevent multiple submissions
+            if (isSubmitting) {
+                showToast('Please wait, registration in progress...', 'warning');
+                return;
+            }
+
+            // Validate all fields
+            const isPassportValid = passportFile !== null;
+            if (!isPassportValid) {
+                errors.passport.textContent = 'Please upload a passport photograph';
+                errors.passport.classList.add('visible');
+            } else {
+                errors.passport.classList.remove('visible');
+            }
+
+            const isFullNameValid = validateField(fullName, errors.fullName, 'Please enter your full name');
+            const isRegValid = validateField(regNumber, errors.regNumber,
+                'Please enter a valid registration number (e.g., CS/2025/0000)', validateRegNumber);
+            const isEmailValid = validateField(email, errors.email, 'Please enter a valid email address',
+            validateEmail);
+            const isPhoneValid = validateField(phone, errors.phone, 'Please enter a valid phone number',
+            validatePhone);
+            const isGenderValid = validateField(gender, errors.gender, 'Please select your gender');
+            const isFacultyValid = validateField(faculty, errors.faculty, 'Please select your faculty');
+            const isDepartmentValid = validateField(department, errors.department, 'Please select your department');
+            const isLevelValid = validateField(level, errors.level, 'Please select your level');
+            const isSessionValid = validateField(academicSession, errors.academicSession,
+                'Please select your academic session');
+            const isPasswordValid = validateField(password, errors.password,
+                'Password must be at least 8 characters', (v) => v.length >= 8);
+
+            if (!isPassportValid || !isFullNameValid || !isRegValid || !isEmailValid ||
+                !isPhoneValid || !isGenderValid || !isFacultyValid || !isDepartmentValid ||
+                !isLevelValid || !isSessionValid || !isPasswordValid) {
+                showToast('Please fix all errors before continuing', 'error');
+                return;
+            }
+
+            isSubmitting = true;
+            registerBtn.classList.add('loading');
+            registerBtn.disabled = true;
+
+            let authData = null;
+
+            try {
+                // STEP 1: Upload passport to Supabase Storage
+                const passportExt = passportFile.name.split('.').pop();
+                const passportPath = `${regNumber.value.trim().toUpperCase()}/passport.${passportExt}`;
+
+                console.log('📤 Uploading passport...');
+
+                const { data: uploadData, error: uploadError } = await _supabase.storage
+                    .from('student-passports')
+                    .upload(passportPath, passportFile, {
+                        cacheControl: '3600',
+                        upsert: true,
+                        contentType: passportFile.type
+                    });
+
+                if (uploadError) {
+                    console.error('❌ Upload error:', uploadError);
+                    showToast('Failed to upload passport: ' + uploadError.message, 'error');
+                    isSubmitting = false;
+                    registerBtn.classList.remove('loading');
+                    registerBtn.disabled = false;
+                    return;
+                }
+
+                console.log('✅ Passport uploaded');
+
+                // Get public URL
+                const { data: urlData } = _supabase.storage
+                    .from('student-passports')
+                    .getPublicUrl(passportPath);
+
+                const passportUrl = urlData.publicUrl;
+
+                // STEP 2: Create auth user
+                console.log('🔐 Creating auth user...');
+
+                const { data: authResult, error: authError } = await _supabase.auth.signUp({
+                    email: email.value.trim(),
+                    password: password.value,
+                    options: {
+                        data: {
+                            role: 'student',
+                            registration_number: regNumber.value.trim().toUpperCase()
+                        },
+                        emailRedirectTo: window.location.origin + '/student/login.html'
+                    }
+                });
+
+                if (authError) {
+                    console.error('❌ Auth error:', authError);
+
+                    // Check if user already exists
+                    if (authError.message.includes('already registered') || 
+                        authError.message.includes('User already registered')) {
+                        showToast('This email is already registered. Please login instead.', 'warning', 5000);
+                        // Try to get the existing user
+                        const { data: signInData, error: signInError } = await _supabase.auth.signInWithPassword({
+                            email: email.value.trim(),
+                            password: password.value
+                        });
+                        if (!signInError && signInData.user) {
+                            authData = signInData;
+                            showToast('Logged in! Redirecting...', 'success');
+                            setTimeout(() => { window.location.href = 'dashboard.html'; }, 2000);
+                            isSubmitting = false;
+                            registerBtn.classList.remove('loading');
+                            registerBtn.disabled = false;
+                            return;
+                        }
+                    } else {
+                        showToast('Registration failed: ' + authError.message, 'error');
+                    }
+                    isSubmitting = false;
+                    registerBtn.classList.remove('loading');
+                    registerBtn.disabled = false;
+                    return;
+                }
+
+                authData = authResult;
+                console.log('✅ Auth user created:', authData.user.id);
+
+                // STEP 3: Create profile
+                console.log('📝 Creating profile...');
+
+                const { error: profileError } = await _supabase
+                    .from('profiles')
+                    .insert([{
+                        id: authData.user.id,
+                        registration_number: regNumber.value.trim().toUpperCase(),
+                        full_name: fullName.value.trim(),
+                        email: email.value.trim(),
+                        phone_number: phone.value.trim(),
+                        gender: gender.value,
+                        passport_url: passportUrl,
+                        faculty_id: faculty.value,
+                        department_id: department.value,
+                        level: parseInt(level.value),
+                        academic_session_id: academicSession.value,
+                        profile_completed: true,
+                        is_active: true
+                    }]);
+
+                if (profileError) {
+                    console.error('❌ Profile error:', profileError);
+                    showToast('Account created but profile setup failed. Please contact support.', 'error');
+                    isSubmitting = false;
+                    registerBtn.classList.remove('loading');
+                    registerBtn.disabled = false;
+                    return;
+                }
+
+                console.log('✅ Profile created');
+
+                // STEP 4: Log activity
+                await _supabase.from('activity_logs').insert([{
+                    user_id: authData.user.id,
+                    activity: 'Student registered',
+                    status: 'success',
+                    metadata: { registration_number: regNumber.value.trim().toUpperCase() }
+                }]);
+
+                showToast('✅ Account created successfully! Please check your email to verify.', 'success', 6000);
+
+                // Redirect to login after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+
+            } catch (err) {
+                console.error('❌ Registration error:', err);
+                showToast('An unexpected error occurred. Please try again.', 'error');
+            } finally {
+                isSubmitting = false;
+                registerBtn.classList.remove('loading');
+                registerBtn.disabled = false;
+            }
+        });
+
+        // ============================================================
+        // REAL-TIME VALIDATION
+        // ============================================================
+        fullName.addEventListener('blur', function() { validateField(this, errors.fullName,
+            'Please enter your full name'); });
+        regNumber.addEventListener('blur', function() { validateField(this, errors.regNumber,
+            'Please enter a valid registration number (e.g., CS/2025/0000)', validateRegNumber); });
+        email.addEventListener('blur', function() { validateField(this, errors.email,
+            'Please enter a valid email address', validateEmail); });
+        phone.addEventListener('blur', function() { validateField(this, errors.phone,
+            'Please enter a valid phone number', validatePhone); });
+        gender.addEventListener('change', function() { validateField(this, errors.gender,
+            'Please select your gender'); });
+        faculty.addEventListener('change', function() {
+            validateField(this, errors.faculty, 'Please select your faculty');
+        });
+        department.addEventListener('change', function() { validateField(this, errors.department,
+            'Please select your department'); });
+        level.addEventListener('change', function() { validateField(this, errors.level,
+            'Please select your level'); });
+        academicSession.addEventListener('change', function() { validateField(this, errors.academicSession,
+            'Please select your academic session'); });
+        password.addEventListener('blur', function() { validateField(this, errors.password,
+            'Password must be at least 8 characters', (v) => v.length >= 8); });
+
+        // ============================================================
+        // CHECK SESSION
+        // ============================================================
+        async function checkSession() {
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (session) {
+                const { data: profile } = await _supabase
+                    .from('profiles')
+                    .select('id')
+                    .eq('id', session.user.id)
+                    .single();
+                if (profile) window.location.href = 'dashboard.html';
+            }
+        }
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        console.log('🎓 Initializing registration page...');
+
+        loadFaculties();
+        loadSessions();
+        checkSession();
+
+        console.log('✅ Registration page ready!');
+    </script>
+</body>
+</html>

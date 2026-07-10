@@ -1,0 +1,75 @@
+caritasuniversityportalv1/
+│
+├── index.html
+├── about.html
+├── contact.html
+├── privacy.html
+├── terms.html
+├── help.html
+├── faq.html
+├── offline.html
+├── manifest.json
+├── service-worker.js
+├── robots.txt
+├── sitemap.xml
+├── .env
+├── README.md
+│
+├── student/
+│   ├── login.html
+│   ├── register.html
+│   ├── forgot-password.html
+│   ├── dashboard.html
+│   ├── profile.html
+│   ├── edit-profile.html
+│   ├── upload-documents.html
+│   ├── clearance.html
+│   ├── clearance-status.html
+│   ├── notifications.html
+│   ├── history.html
+│   ├── support.html
+│   ├── settings.html
+│   └── exam-pass.html
+│
+├── admin/
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── students.html
+│   ├── student-details.html
+│   ├── review-clearance.html
+│   ├── requirements.html
+│   ├── clearance-session.html
+│   ├── notifications.html
+│   ├── reports.html
+│   ├── settings.html
+│   ├── activity-logs.html
+│   └── profile.html
+│
+├── super-admin/
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── staff.html
+│   ├── create-staff.html
+│   ├── roles.html
+│   ├── requirements.html
+│   ├── clearance-sessions.html
+│   ├── analytics.html
+│   ├── audit-dashboard.html
+│   ├── audit-tool.html
+│   ├── system-health.html
+│   ├── performance.html
+│   ├── database.html
+│   ├── storage.html
+│   ├── notifications.html
+│   ├── reports.html
+│   ├── settings.html
+│   ├── activity-logs.html
+│   ├── backup.html
+│   └── profile.html
+│
+└── exam/
+    ├── login.html
+    ├── scanner.html
+    ├── verification.html
+    ├── scan-history.html
+    └── profile.html

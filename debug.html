@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔧 Caritas - System Diagnostics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-left .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .header-left h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-left .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(220, 38, 38, 0.45);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-secondary {
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+            color: #f1f5f9;
+        }
+
+        /* Status Banner */
+        .status-banner {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s ease;
+            border-left: 4px solid;
+        }
+
+        .status-banner.idle {
+            background: rgba(100, 116, 139, 0.1);
+            border-left-color: #64748b;
+            color: #94a3b8;
+        }
+
+        .status-banner.running {
+            background: rgba(59, 130, 246, 0.12);
+            border-left-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        .status-banner.success {
+            background: rgba(34, 197, 94, 0.12);
+            border-left-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .status-banner.error {
+            background: rgba(239, 68, 68, 0.12);
+            border-left-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .status-banner.warning {
+            background: rgba(245, 158, 11, 0.12);
+            border-left-color: #f59e0b;
+            color: #f59e0b;
+        }
+
+        .status-banner .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #94a3b8;
+            padding: 8px 12px 4px 12px;
+        }
+
+        .progress-text .current {
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid #334155;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card .number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f1f5f9;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .stat-card.pass .number {
+            color: #22c55e;
+        }
+        .stat-card.fail .number {
+            color: #ef4444;
+        }
+        .stat-card.pending .number {
+            color: #f59e0b;
+        }
+
+        /* Test Grid */
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .test-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 18px 22px;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .test-card:hover {
+            border-color: #475569;
+        }
+
+        .test-card .test-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .test-card .test-header .test-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .test-card .test-header .test-icon {
+            font-size: 18px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .test-card .test-header .test-icon.idle {
+            background: #1e293b;
+            color: #475569;
+        }
+
+        .test-card .test-header .test-icon.running {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .test-card .test-header .test-icon.pass {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .test-card .test-header .test-icon.fail {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .test-card .test-result {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #0f172a;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            min-height: 28px;
+        }
+
+        .test-card .test-result .count {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .test-card .test-result.pass {
+            color: #22c55e;
+        }
+
+        .test-card .test-result.fail {
+            color: #ef4444;
+        }
+
+        .test-card .test-result.pending {
+            color: #f59e0b;
+        }
+
+        .test-card .test-result.idle {
+            color: #475569;
+        }
+
+        .test-card .test-detail {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .test-card .test-detail.visible {
+            display: block;
+        }
+
+        .test-card .test-detail .detail-item {
+            padding: 2px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #94a3b8;
+            word-break: break-all;
+        }
+
+        /* Data Display */
+        .data-display {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 18px 22px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .data-display .data-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .data-display .data-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-display .data-header .badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #334155;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .data-display .data-header .badge.has-data {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .data-display .data-header .badge.no-data {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .data-display pre {
+            background: #0f172a;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            color: #e2e8f0;
+            overflow-x: auto;
+            max-height: 280px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        .data-display pre .json-key {
+            color: #60a5fa;
+        }
+        .data-display pre .json-string {
+            color: #fcd34d;
+        }
+        .data-display pre .json-number {
+            color: #34d399;
+        }
+        .data-display pre .json-boolean {
+            color: #a78bfa;
+        }
+        .data-display pre .json-null {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        /* Log Area */
+        .log-area {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #1e293b;
+            line-height: 1.8;
+        }
+
+        .log-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        .log-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .log-area::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .log-area .log-entry {
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .log-area .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-area .log-entry .log-time {
+            color: #475569;
+            font-size: 12px;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+
+        .log-area .log-entry .log-message {
+            word-break: break-all;
+        }
+
+        .log-area .log-entry .log-success {
+            color: #22c55e;
+        }
+        .log-area .log-entry .log-error {
+            color: #ef4444;
+        }
+        .log-area .log-entry .log-warning {
+            color: #f59e0b;
+        }
+        .log-area .log-entry .log-info {
+            color: #60a5fa;
+        }
+
+        .empty-logs {
+            color: #475569;
+            font-style: italic;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .data-display pre {
+                font-size: 11px;
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .status-banner {
+                font-size: 13px;
+                padding: 14px 16px;
+            }
+
+            .test-card {
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="header-left">
+                <div class="icon"><i class="fas fa-stethoscope"></i></div>
+                <div>
+                    <h1>System Diagnostics</h1>
+                    <div class="subtitle">Caritas University · Digital Exam Clearance System</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="runBtn" onclick="runAllTests()">
+                    <i class="fas fa-play"></i> Run Tests
+                </button>
+                <button class="btn btn-secondary" onclick="clearLogs()">
+                    <i class="fas fa-trash-alt"></i> Clear
+                </button>
+                <button class="btn btn-secondary" onclick="resetAll()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== STATUS BANNER ===== -->
+        <div id="statusBanner" class="status-banner idle">
+            <i class="fas fa-circle" style="color:#64748b;"></i>
+            <span>Ready — Click "Run Tests" to begin diagnostics</span>
+        </div>
+
+        <!-- ===== PROGRESS ===== -->
+        <div class="progress-container">
+            <div class="progress-text">
+                <span class="current" id="progressLabel">Waiting to start...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar" id="progressBar" style="width:0%;"></div>
+        </div>
+
+        <!-- ===== STATS ===== -->
+        <div class="stats-grid">
+            <div class="stat-card pending" id="statTotal">
+                <div class="number">0</div>
+                <div class="label">Total Tests</div>
+            </div>
+            <div class="stat-card pending" id="statPassed">
+                <div class="number">0</div>
+                <div class="label">Passed</div>
+            </div>
+            <div class="stat-card pending" id="statFailed">
+                <div class="number">0</div>
+                <div class="label">Failed</div>
+            </div>
+            <div class="stat-card pending" id="statRunning">
+                <div class="number">0</div>
+                <div class="label">Running</div>
+            </div>
+        </div>
+
+        <!-- ===== TEST GRID ===== -->
+        <div class="test-grid" id="testGrid">
+            <!-- Test 1: Connection -->
+            <div class="test-card" id="card-connection">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-plug" style="margin-right:8px;color:#64748b;"></i>Supabase Connection</span>
+                    <div class="test-icon idle" id="icon-connection"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-connection">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-connection"></div>
+            </div>
+
+            <!-- Test 2: Database -->
+            <div class="test-card" id="card-database">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-database" style="margin-right:8px;color:#64748b;"></i>Database Query</span>
+                    <div class="test-icon idle" id="icon-database"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-database">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-database"></div>
+            </div>
+
+            <!-- Test 3: Faculties -->
+            <div class="test-card" id="card-faculties">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-university" style="margin-right:8px;color:#64748b;"></i>Faculties</span>
+                    <div class="test-icon idle" id="icon-faculties"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-faculties">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-faculties"></div>
+            </div>
+
+            <!-- Test 4: Departments -->
+            <div class="test-card" id="card-departments">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-building" style="margin-right:8px;color:#64748b;"></i>Departments</span>
+                    <div class="test-icon idle" id="icon-departments"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-departments">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-departments"></div>
+            </div>
+
+            <!-- Test 5: Academic Sessions -->
+            <div class="test-card" id="card-sessions">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-calendar-alt" style="margin-right:8px;color:#64748b;"></i>Academic Sessions</span>
+                    <div class="test-icon idle" id="icon-sessions"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-sessions">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-sessions"></div>
+            </div>
+
+            <!-- Test 6: Authentication -->
+            <div class="test-card" id="card-auth">
+                <div class="test-header">
+                    <span class="test-name"><i class="fas fa-key" style="margin-right:8px;color:#64748b;"></i>Authentication</span>
+                    <div class="test-icon idle" id="icon-auth"><i class="fas fa-circle"></i></div>
+                </div>
+                <div class="test-result idle" id="result-auth">⏳ Waiting...</div>
+                <div class="test-detail" id="detail-auth"></div>
+            </div>
+        </div>
+
+        <!-- ===== RAW DATA ===== -->
+        <div class="data-display">
+            <div class="data-header">
+                <h3><i class="fas fa-code" style="margin-right:8px;"></i> Raw Data from Supabase</h3>
+                <span class="badge" id="dataBadge">No data</span>
+            </div>
+            <pre id="rawData">Waiting for test results...</pre>
+        </div>
+
+        <!-- ===== LOGS ===== -->
+        <div class="data-display">
+            <div class="data-header">
+                <h3><i class="fas fa-list" style="margin-right:8px;"></i> Debug Logs</h3>
+                <span class="badge" id="logCount">0 entries</span>
+            </div>
+            <div class="log-area" id="logArea">
+                <div class="empty-logs">No logs yet. Run tests to see output.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <script>
+        // ============================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================
+        const SUPABASE_URL = 'https://caxjlxugozitdmikfdne.supabase.co';
+        const SUPABASE_ANON_KEY =
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNheGpseHVnb3ppdGRtaWtmZG5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NzYwMjgsImV4cCI6MjA5OTI1MjAyOH0.Dp0rwkBN-4i2C7hAk_OMZNp9rJWi3FfqChHG9aEvB7I';
+
+        // ============================================================
+        // STATE
+        // ============================================================
+        let _supabase = null;
+        let testResults = {};
+        let isRunning = false;
+        let logCount = 0;
+
+        const TEST_IDS = ['connection', 'database', 'faculties', 'departments', 'sessions', 'auth'];
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const $ = (id) => document.getElementById(id);
+        const statusBanner = $('statusBanner');
+        const progressBar = $('progressBar');
+        const progressLabel = $('progressLabel');
+        const progressPercent = $('progressPercent');
+        const rawData = $('rawData');
+        const logArea = $('logArea');
+        const logCountBadge = $('logCount');
+        const runBtn = $('runBtn');
+
+        // ============================================================
+        // LOGGING
+        // ============================================================
+        function addLog(message, type = 'info') {
+            // Remove empty state
+            const empty = logArea.querySelector('.empty-logs');
+            if (empty) empty.remove();
+
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const typeClass = `log-${type}`;
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            entry.innerHTML = `
+                <span class="log-time">${time}</span>
+                <span class="log-message ${typeClass}">${icons[type] || ''} ${message}</span>
+            `;
+            logArea.appendChild(entry);
+            logArea.scrollTop = logArea.scrollHeight;
+            logCount++;
+            logCountBadge.textContent = `${logCount} entries`;
+        }
+
+        function clearLogs() {
+            logArea.innerHTML = `<div class="empty-logs">Logs cleared.</div>`;
+            logCount = 0;
+            logCountBadge.textContent = '0 entries';
+        }
+
+        // ============================================================
+        // STATUS
+        // ============================================================
+        function setStatus(message, type = 'idle', showSpinner = false) {
+            statusBanner.className = `status-banner ${type}`;
+            const iconMap = {
+                idle: 'fa-circle',
+                running: 'fa-circle-notch fa-spin',
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            const icon = iconMap[type] || 'fa-circle';
+            const spinnerHtml = showSpinner ? `<div class="spinner"></div>` : `<i class="fas ${icon}"></i>`;
+            statusBanner.innerHTML = `${spinnerHtml}<span>${message}</span>`;
+        }
+
+        // ============================================================
+        // PROGRESS
+        // ============================================================
+        function updateProgress(current, total, label) {
+            const pct = Math.round((current / total) * 100);
+            progressBar.style.width = `${pct}%`;
+            progressPercent.textContent = `${pct}%`;
+            if (label) progressLabel.textContent = label;
+        }
+
+        function resetProgress() {
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            progressLabel.textContent = 'Waiting to start...';
+        }
+
+        // ============================================================
+        // UPDATE TEST CARD
+        // ============================================================
+        function updateTestCard(testId, status, message, detail = null) {
+            const resultEl = $(`result-${testId}`);
+            const iconEl = $(`icon-${testId}`);
+            const detailEl = $(`detail-${testId}`);
+            const cardEl = $(`card-${testId}`);
+
+            resultEl.className = `test-result ${status}`;
+
+            const statusMap = {
+                idle: { icon: 'fa-circle', color: '#475569', label: '⏳ Waiting...' },
+                running: { icon: 'fa-spinner fa-pulse', color: '#60a5fa', label: '⏳ Running...' },
+                pass: { icon: 'fa-check-circle', color: '#22c55e', label: '' },
+                fail: { icon: 'fa-times-circle', color: '#ef4444', label: '' }
+            };
+
+            const s = statusMap[status] || statusMap.idle;
+            iconEl.className = `test-icon ${status}`;
+            iconEl.innerHTML = `<i class="fas ${s.icon}" style="color:${s.color};"></i>`;
+
+            if (status === 'pass' || status === 'fail') {
+                resultEl.textContent = message;
+                if (detail) {
+                    detailEl.innerHTML = `<div class="detail-item">${detail}</div>`;
+                    detailEl.className = 'test-detail visible';
+                } else {
+                    detailEl.className = 'test-detail';
+                }
+            } else if (status === 'running') {
+                resultEl.textContent = '⏳ Running...';
+                detailEl.className = 'test-detail';
+            } else {
+                resultEl.textContent = status === 'idle' ? '⏳ Waiting...' : message;
+                detailEl.className = 'test-detail';
+            }
+        }
+
+        // ============================================================
+        // UPDATE STATS
+        // ============================================================
+        function updateStats(total, passed, failed, running) {
+            $('statTotal').querySelector('.number').textContent = total;
+            $('statPassed').querySelector('.number').textContent = passed;
+            $('statFailed').querySelector('.number').textContent = failed;
+            $('statRunning').querySelector('.number').textContent = running;
+
+            $('statTotal').className = `stat-card ${total > 0 ? 'pass' : 'pending'}`;
+            $('statPassed').className = `stat-card ${passed > 0 ? 'pass' : 'pending'}`;
+            $('statFailed').className = `stat-card ${failed > 0 ? 'fail' : 'pending'}`;
+            $('statRunning').className = `stat-card ${running > 0 ? 'pending' : 'idle'}`;
+        }
+
+        // ============================================================
+        // UPDATE RAW DATA
+        // ============================================================
+        function setRawData(data, label = '') {
+            const badge = $('dataBadge');
+            if (data === null || data === undefined) {
+                rawData.textContent = 'No data available';
+                badge.textContent = 'No data';
+                badge.className = 'badge no-data';
+                return;
+            }
+
+            try {
+                const json = JSON.stringify(data, null, 2);
+                // Syntax highlight
+                const highlighted = json
+                    .replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:')
+                    .replace(/: "([^"]+)"/g, ': <span class="json-string">"$1"</span>')
+                    .replace(/: (\d+)/g, ': <span class="json-number">$1</span>')
+                    .replace(/: (true|false)/g, ': <span class="json-boolean">$1</span>')
+                    .replace(/: (null)/g, ': <span class="json-null">$1</span>');
+                rawData.innerHTML = highlighted;
+                badge.textContent = label || 'Data loaded';
+                badge.className = 'badge has-data';
+            } catch (e) {
+                rawData.textContent = String(data);
+                badge.textContent = 'Raw data';
+                badge.className = 'badge has-data';
+            }
+        }
+
+        // ============================================================
+        // RESET ALL
+        // ============================================================
+        function resetAll() {
+            isRunning = false;
+            runBtn.disabled = false;
+            resetProgress();
+            setStatus('Ready — Click "Run Tests" to begin diagnostics', 'idle');
+
+            TEST_IDS.forEach(id => {
+                updateTestCard(id, 'idle');
+            });
+
+            updateStats(0, 0, 0, 0);
+            setRawData(null);
+            testResults = {};
+        }
+
+        // ============================================================
+        // TESTS
+        // ============================================================
+
+        // Test 1: Connection
+        async function testConnection() {
+            addLog('Testing Supabase connection...', 'info');
+            updateTestCard('connection', 'running');
+            setRawData(null);
+
+            try {
+                // Create client only once
+                if (!_supabase) {
+                    _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    addLog('✅ Supabase client created', 'success');
+                }
+
+                const { error } = await _supabase
+                    .from('faculties')
+                    .select('count', { count: 'exact', head: true });
+
+                if (error) {
+                    addLog(`❌ Connection failed: ${error.message}`, 'error');
+                    updateTestCard('connection', 'fail', `❌ Failed: ${error.message}`, `Error: ${error.message}`);
+                    return false;
+                }
+
+                addLog('✅ Supabase connection successful!', 'success');
+                updateTestCard('connection', 'pass', '✅ Connected successfully', `URL: ${SUPABASE_URL}`);
+                return true;
+
+            } catch (err) {
+                addLog(`❌ Connection error: ${err.message}`, 'error');
+                updateTestCard('connection', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // Test 2: Database
+        async function testDatabase() {
+            addLog('Testing database query...', 'info');
+            updateTestCard('database', 'running');
+
+            try {
+                const { data, error } = await _supabase
+                    .from('faculties')
+                    .select('*', { count: 'exact' })
+                    .limit(1);
+
+                if (error) {
+                    addLog(`❌ Database query failed: ${error.message}`, 'error');
+                    updateTestCard('database', 'fail', `❌ Failed: ${error.message}`, error.message);
+                    return false;
+                }
+
+                addLog('✅ Database query successful!', 'success');
+                updateTestCard('database', 'pass', '✅ Query successful', `Found ${data?.length || 0} records`);
+                return true;
+
+            } catch (err) {
+                addLog(`❌ Database error: ${err.message}`, 'error');
+                updateTestCard('database', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // Test 3: Faculties
+        async function testFaculties() {
+            addLog('Testing faculties table...', 'info');
+            updateTestCard('faculties', 'running');
+
+            try {
+                const { data, error } = await _supabase
+                    .from('faculties')
+                    .select('*')
+                    .eq('is_active', true)
+                    .order('faculty_name');
+
+                if (error) {
+                    addLog(`❌ Faculties query failed: ${error.message}`, 'error');
+                    updateTestCard('faculties', 'fail', `❌ Failed: ${error.message}`, error.message);
+                    return false;
+                }
+
+                if (!data || data.length === 0) {
+                    addLog('⚠️ No faculties found in database!', 'warning');
+                    updateTestCard('faculties', 'fail', '⚠️ 0 records (empty table)', 'No data found');
+                    return false;
+                }
+
+                const names = data.map(f => f.faculty_name).join(', ');
+                addLog(`✅ Found ${data.length} faculties: ${names}`, 'success');
+                updateTestCard('faculties', 'pass', `✅ ${data.length} faculties found`, `Count: ${data.length}`);
+                setRawData(data, `${data.length} faculties`);
+                return true;
+
+            } catch (err) {
+                addLog(`❌ Faculties error: ${err.message}`, 'error');
+                updateTestCard('faculties', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // Test 4: Departments
+        async function testDepartments() {
+            addLog('Testing departments table...', 'info');
+            updateTestCard('departments', 'running');
+
+            try {
+                const { data, error } = await _supabase
+                    .from('departments')
+                    .select('*')
+                    .eq('is_active', true)
+                    .order('department_name');
+
+                if (error) {
+                    addLog(`❌ Departments query failed: ${error.message}`, 'error');
+                    updateTestCard('departments', 'fail', `❌ Failed: ${error.message}`, error.message);
+                    return false;
+                }
+
+                if (!data || data.length === 0) {
+                    addLog('⚠️ No departments found in database!', 'warning');
+                    updateTestCard('departments', 'fail', '⚠️ 0 records (empty table)', 'No data found');
+                    return false;
+                }
+
+                addLog(`✅ Found ${data.length} departments`, 'success');
+                updateTestCard('departments', 'pass', `✅ ${data.length} departments found`, `Count: ${data.length}`);
+                return true;
+
+            } catch (err) {
+                addLog(`❌ Departments error: ${err.message}`, 'error');
+                updateTestCard('departments', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // Test 5: Sessions
+        async function testSessions() {
+            addLog('Testing academic_sessions table...', 'info');
+            updateTestCard('sessions', 'running');
+
+            try {
+                const { data, error } = await _supabase
+                    .from('academic_sessions')
+                    .select('*')
+                    .order('start_year', { ascending: false });
+
+                if (error) {
+                    addLog(`❌ Sessions query failed: ${error.message}`, 'error');
+                    updateTestCard('sessions', 'fail', `❌ Failed: ${error.message}`, error.message);
+                    return false;
+                }
+
+                if (!data || data.length === 0) {
+                    addLog('⚠️ No academic sessions found in database!', 'warning');
+                    updateTestCard('sessions', 'fail', '⚠️ 0 records (empty table)', 'No data found');
+                    return false;
+                }
+
+                const names = data.map(s => s.session_name).join(', ');
+                addLog(`✅ Found ${data.length} sessions: ${names}`, 'success');
+                updateTestCard('sessions', 'pass', `✅ ${data.length} sessions found`, `Count: ${data.length}`);
+                return true;
+
+            } catch (err) {
+                addLog(`❌ Sessions error: ${err.message}`, 'error');
+                updateTestCard('sessions', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // Test 6: Auth
+        async function testAuth() {
+            addLog('Testing authentication...', 'info');
+            updateTestCard('auth', 'running');
+
+            try {
+                const { data: { session }, error } = await _supabase.auth.getSession();
+
+                if (error) {
+                    addLog(`❌ Auth session error: ${error.message}`, 'error');
+                    updateTestCard('auth', 'fail', `❌ Error: ${error.message}`, error.message);
+                    return false;
+                }
+
+                if (session) {
+                    addLog(`✅ User is logged in: ${session.user.email}`, 'success');
+                    updateTestCard('auth', 'pass', `✅ Logged in: ${session.user.email}`, `User: ${session.user.email}`);
+                    return true;
+                } else {
+                    addLog('ℹ️ No active session (user not logged in)', 'info');
+                    updateTestCard('auth', 'pass', 'ℹ️ No session (logged out)', 'Not authenticated');
+                    return true;
+                }
+
+            } catch (err) {
+                addLog(`❌ Auth error: ${err.message}`, 'error');
+                updateTestCard('auth', 'fail', `❌ Error: ${err.message}`, err.message);
+                return false;
+            }
+        }
+
+        // ============================================================
+        // RUN ALL TESTS
+        // ============================================================
+        async function runAllTests() {
+            if (isRunning) return;
+            isRunning = true;
+            runBtn.disabled = true;
+            clearLogs();
+            resetProgress();
+
+            addLog('========================================', 'info');
+            addLog('🚀 Starting all tests...', 'info');
+            setStatus('Running diagnostics...', 'running', true);
+
+            const total = TEST_IDS.length;
+            let current = 0;
+            let passed = 0;
+            let failed = 0;
+
+            // Reset all cards
+            TEST_IDS.forEach(id => {
+                updateTestCard(id, 'idle');
+            });
+            updateStats(total, 0, 0, total);
+
+            // Run tests in sequence
+            const tests = [
+                { id: 'connection', fn: testConnection },
+                { id: 'database', fn: testDatabase },
+                { id: 'faculties', fn: testFaculties },
+                { id: 'departments', fn: testDepartments },
+                { id: 'sessions', fn: testSessions },
+                { id: 'auth', fn: testAuth }
+            ];
+
+            for (const test of tests) {
+                current++;
+                updateProgress(current, total, `Running: ${test.id}...`);
+                const result = await test.fn();
+                if (result) {
+                    passed++;
+                } else {
+                    failed++;
+                }
+                updateStats(total, passed, failed, total - current);
+                updateProgress(current, total, `Completed: ${test.id} (${result ? '✅' : '❌'})`);
+            }
+
+            // Final summary
+            updateProgress(total, total, '✅ Complete!');
+            addLog('========================================', 'info');
+            addLog(`📊 Summary: ${passed}/${total} tests passed`, passed === total ? 'success' : 'warning');
+
+            if (passed === total) {
+                setStatus('✅ All tests passed! System is healthy.', 'success');
+                addLog('🎉 All tests passed!', 'success');
+            } else if (passed === 0) {
+                setStatus('❌ All tests failed! Check connection and configuration.', 'error');
+                addLog('❌ All tests failed!', 'error');
+            } else {
+                setStatus(`⚠️ ${passed}/${total} tests passed. ${failed} failed. Check logs.`, 'warning');
+                addLog(`⚠️ ${failed} test(s) failed. See logs for details.`, 'warning');
+            }
+
+            isRunning = false;
+            runBtn.disabled = false;
+        }
+
+        // ============================================================
+        // AUTO-RUN ON LOAD
+        // ============================================================
+        window.addEventListener('load', function() {
+            addLog('🔧 Debug tool loaded', 'info');
+            addLog(`📡 Supabase URL: ${SUPABASE_URL}`, 'info');
+            setTimeout(() => {
+                runAllTests();
+            }, 600);
+        });
+
+        console.log('🔧 Debug tool loaded. Use runAllTests() to re-run.');
+    </script>
+</body>
+</html>
